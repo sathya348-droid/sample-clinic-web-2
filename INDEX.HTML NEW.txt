@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JK Dental Care | Dr. K.K. Kavitha, Dental Surgeon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;600;700&family=Commissioner:wght@400;500;600;700&family=Reddit+Mono:wght@500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --teal: #087f83;
+      --ink: #202d30;
+      --deep: #002021;
+      --body: #3c494c;
+      --muted: #536164;
+      --tag: #47645c;
+      --mint: #ddf2ec;
+      --soft: #f7fafa;
+      --line: #d7e5e9;
+      --mint-line: #c9e9e0;
+      --white: #ffffff;
+      --shadow-sm: 0 1px 1px rgba(0,0,0,0.05);
+      --shadow-lg: 0 4px 6px -1px rgba(0,0,0,0.10), 0 2px 4px -2px rgba(0,0,0,0.10);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Commissioner', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--body);
+      background: var(--white);
+    }
+    h1, h2, h3 {
+      font-family: 'Red Hat Display', system-ui, sans-serif;
+      color: var(--ink);
+      margin: 0;
+    }
+    p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      max-width: 1216px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+    section { padding: 80px 0; }
+    .section-soft { background: var(--soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .section-mint { background: var(--mint); }
+
+    .h2 {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      line-height: 44px;
+    }
+    .lead { font-size: 16px; line-height: 26px; color: var(--body); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px 32px;
+      border-radius: 9999px;
+      font-family: 'Commissioner', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.1px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.2s, color 0.2s, transform 0.1s;
+      white-space: nowrap;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--teal); color: var(--white); box-shadow: 0 1px 1px rgba(0,0,0,0.05); }
+    .btn-primary:hover { background: #066a6d; }
+    .btn-secondary { background: var(--white); color: var(--teal); border-color: var(--teal); }
+    .btn-secondary:hover { background: var(--mint); }
+    .btn-block { width: 100%; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .icon {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    /* 1. HERO */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-copy { display: flex; flex-direction: column; gap: 24px; }
+    .eyebrow {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--mint);
+      padding: 4px 16px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.65px;
+      text-transform: uppercase;
+      color: var(--deep);
+    }
+    .eyebrow .icon { color: var(--teal); }
+    .hero-title {
+      font-size: 52px;
+      line-height: 60px;
+      font-weight: 700;
+      letter-spacing: -0.75px;
+      color: #202d30;
+    }
+    .hero-copy .lead { font-size: 18px; line-height: 28px; max-width: 640px; }
+    .cta-row { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+    .trust-list {
+      list-style: none;
+      margin: 0;
+      padding: 9px 0 0;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .trust-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 0;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.25px;
+      color: var(--ink);
+    }
+    .trust-list .icon { color: var(--teal); width: 18px; height: 18px; }
+
+    .photo-card {
+      background: var(--mint);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .photo-placeholder {
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      background: linear-gradient(135deg, #cfeae3 0%, #9fd6cc 100%);
+      color: var(--deep);
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .photo-caption {
+      background: var(--white);
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 17px 24px 16px;
+    }
+    .doctor-meta { display: flex; align-items: center; gap: 8px; }
+    .avatar-ring {
+      width: 36px; height: 36px;
+      border-radius: 9999px;
+      background: var(--mint);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--teal);
+    }
+    .doctor-name { font-weight: 600; font-size: 16px; color: var(--ink); line-height: 24px; }
+    .doctor-sub { font-size: 14px; color: var(--body); line-height: 22px; }
+    .badge {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 9999px;
+      padding: 5px 17px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+      color: var(--tag);
+      white-space: nowrap;
+    }
+
+    /* 2. ACHIEVEMENTS */
+    .stack-24 { display: flex; flex-direction: column; gap: 32px; }
+    .intro { display: flex; flex-direction: column; gap: 16px; max-width: 672px; }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 25px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .icon-tile {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: var(--mint);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--teal);
+    }
+    .icon-tile .icon { width: 18px; height: 18px; }
+    .tag {
+      background: var(--soft);
+      border-radius: 9999px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+      color: var(--tag);
+      white-space: nowrap;
+    }
+    .stat-num {
+      font-family: 'Red Hat Display', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--teal);
+      line-height: 44px;
+      letter-spacing: -0.5px;
+    }
+    .stat-title { font-family: 'Commissioner', sans-serif; font-size: 18px; font-weight: 600; color: var(--ink); line-height: 26px; }
+    .stat-sub { font-size: 14px; line-height: 22px; color: var(--body); }
+    .stat-body { display: flex; flex-direction: column; gap: 4px; }
+
+    .note { font-size: 14px; line-height: 22px; color: var(--muted); }
+    .trust-statements {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .trust-pill {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 25px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 24px;
+      color: var(--ink);
+    }
+    .trust-pill .icon { color: var(--teal); width: 18px; height: 18px; }
+
+    /* 3. APPOINTMENT FORM */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .form-copy { display: flex; flex-direction: column; gap: 24px; }
+    .form-copy .stack-16 { display: flex; flex-direction: column; gap: 16px; }
+    .form-copy .h2 { font-size: 36px; }
+    .clinic-photo {
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .form-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 33px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .form-head { display: flex; flex-direction: column; gap: 4px; }
+    .form-head h3 { font-family: 'Red Hat Display', sans-serif; font-size: 22px; font-weight: 600; line-height: 28px; }
+    .form-head p { font-size: 16px; line-height: 26px; }
+    .appointment-form { display: flex; flex-direction: column; gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.25px;
+      color: var(--ink);
+    }
+    .field input {
+      font-family: 'Commissioner', sans-serif;
+      font-size: 16px;
+      color: var(--ink);
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 17px;
+      min-height: 45px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      width: 100%;
+    }
+    .field input::placeholder { color: var(--muted); opacity: 1; }
+    .field input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(8,127,131,0.15); }
+    .form-status {
+      display: none;
+      font-size: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      line-height: 22px;
+    }
+    .form-status.show { display: block; }
+    .form-status.success { background: var(--mint); color: var(--deep); border: 1px solid var(--mint-line); }
+    .form-status.error { background: #fdecec; color: #8a1f1f; border: 1px solid #f3c4c4; }
+    .form-privacy { text-align: center; font-size: 14px; line-height: 22px; color: var(--muted); }
+
+    /* 4. REVIEWS */
+    .reviews-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .reviews-head .intro { max-width: 672px; }
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 32px;
+    }
+    .review-card {
+      background: var(--white);
+      border: 1px solid var(--mint-line);
+      border-radius: 16px;
+      padding: 25px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .review-top { display: flex; flex-direction: column; gap: 8px; }
+    .review-row { display: flex; align-items: center; justify-content: space-between; }
+    .review-card h3 { font-family: 'Commissioner', sans-serif; font-size: 18px; font-weight: 600; line-height: 26px; color: var(--ink); }
+    .review-card .note-sm { font-size: 14px; line-height: 22px; color: var(--body); }
+    .review-foot {
+      border-top: 1px solid var(--line);
+      padding-top: 9px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+      color: var(--muted);
+    }
+
+    /* 5. FAQ */
+    .faq-wrap { max-width: 896px; margin: 0 auto; padding: 0 32px; }
+    .faq-head { text-align: center; display: flex; flex-direction: column; gap: 16px; margin-bottom: 32px; }
+    .faq-head p { font-size: 16px; line-height: 26px; }
+    .faq-list { display: flex; flex-direction: column; gap: 16px; }
+    details {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 24px;
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 24px;
+      color: var(--ink);
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary .icon { transition: transform 0.2s; color: var(--body); width: 18px; height: 18px; }
+    details[open] summary .icon { transform: rotate(180deg); }
+    details .answer {
+      border-top: 1px solid var(--line);
+      padding: 9px 24px 24px;
+      font-size: 16px;
+      line-height: 26px;
+    }
+
+    /* 6. CONTACT */
+    .contact-head { display: flex; flex-direction: column; gap: 16px; max-width: 672px; margin-bottom: 32px; }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .info-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .info-card .icon-tile { width: 40px; height: 40px; border-radius: 12px; }
+    .info-card .icon-tile .icon { width: 18px; height: 18px; }
+    .info-label {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--tag);
+    }
+    .info-value { font-size: 16px; line-height: 26px; color: var(--ink); }
+    .info-value.strong { font-size: 18px; font-weight: 600; }
+    .info-value.mono { font-family: 'Reddit Mono', monospace; font-size: 13px; line-height: 18px; letter-spacing: 0.2px; }
+    .info-value.small { font-size: 14px; line-height: 22px; }
+    .link-teal {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--teal);
+      letter-spacing: 0.1px;
+    }
+    .link-teal:hover { text-decoration: underline; }
+
+    .map-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .map-banner {
+      padding: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .map-banner-inner {
+      aspect-ratio: 558 / 48;
+      border-radius: 12px;
+      background: linear-gradient(90deg, var(--teal), #0aa39f);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .map-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .map-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    .map-head h3 { font-family: 'Commissioner', sans-serif; font-size: 18px; font-weight: 600; line-height: 26px; }
+    .map-head p { font-size: 14px; line-height: 22px; }
+    .map-preview {
+      height: 170px;
+      border-radius: 12px;
+      background:
+        linear-gradient(rgba(8,127,131,0.08) 1px, transparent 1px) 0 0 / 40px 40px,
+        linear-gradient(90deg, rgba(8,127,131,0.08) 1px, transparent 1px) 0 0 / 40px 40px,
+        #eef6f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--teal);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .map-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .map-actions .btn { padding: 8px 24px; font-size: 15px; }
+    .map-actions .btn-secondary { padding: 9px 25px; }
+
+    /* Footer strip */
+    .footer-note {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      padding: 24px 32px 40px;
+      background: var(--soft);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .stat-grid { grid-template-columns: repeat(2, 1fr); }
+      .review-grid { grid-template-columns: repeat(2, 1fr); }
+      .trust-statements { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 900px) {
+      section { padding: 56px 0; }
+      .container { padding: 0 20px; }
+      .hero-grid, .two-col, .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+      .hero-title { font-size: 40px; line-height: 48px; }
+      .h2 { font-size: 30px; line-height: 38px; }
+      .trust-list { grid-template-columns: 1fr; }
+      .faq-wrap { padding: 0 20px; }
+    }
+
+    @media (max-width: 600px) {
+      .stat-grid, .review-grid, .info-grid { grid-template-columns: 1fr; }
+      .hero-title { font-size: 34px; line-height: 42px; }
+      .h2 { font-size: 26px; line-height: 34px; }
+      .btn { width: 100%; padding: 14px 24px; }
+      .cta-row .btn { width: 100%; }
+      .form-card { padding: 22px; }
+      .map-actions .btn { width: auto; }
+      .faq-wrap { padding: 0 16px; }
+      summary { padding: 14px 18px; font-size: 15px; }
+      details .answer { padding: 8px 18px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SECTION 2: HERO -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+          Your smile, our priority
+        </span>
+        <h1 class="hero-title">Healthy Smiles<br />Begin With the<br />Right Dental Care.</h1>
+        <p class="lead">Experience comfortable, patient-focused dental care with friendly consultations, clear treatment explanations and personalised attention. We're here to help you understand your dental health and make informed decisions about your smile.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#appointment">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            Book an Appointment
+          </a>
+          <a class="btn btn-secondary" href="tel:09940255668">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+            Call Us: 09940 255668
+          </a>
+        </div>
+        <ul class="trust-list">
+          <li>
+            <svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+            Friendly Dental Care
+          </li>
+          <li>
+            <svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+            Clear Treatment Guidance
+          </li>
+          <li>
+            <svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+            Patient-Focused Approach
+          </li>
+        </ul>
+      </div>
+
+      <div class="photo-card">
+        <div class="photo-placeholder">
+          Replace with photo: Dr. K.K. Kavitha consulting with a mother and child at JK Dental Care
+        </div>
+        <div class="photo-caption">
+          <div class="doctor-meta">
+            <div class="avatar-ring">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M12 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/><path d="M4 22a8 8 0 0 1 16 0"/></svg>
+            </div>
+            <div>
+              <div class="doctor-name">Dr. K.K. Kavitha, Dental Surgeon</div>
+              <div class="doctor-sub">Women-Owned Clinic · JK Dental Care</div>
+            </div>
+          </div>
+          <span class="badge">Open until 9 PM</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: ACHIEVEMENTS AND TRUST -->
+  <section class="section-soft" id="care">
+    <div class="container stack-24">
+      <div class="intro">
+        <h2 class="h2">Care That Patients Appreciate.</h2>
+        <p class="lead">Every positive dental experience starts with feeling comfortable, understanding your treatment and receiving the right guidance. Here's what patients have highlighted about their experience with us.</p>
+      </div>
+
+      <div class="stat-grid">
+        <article class="card">
+          <div class="card-head">
+            <div class="icon-tile">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <span class="tag">Google topic</span>
+          </div>
+          <div class="stat-body">
+            <div class="stat-num">36</div>
+            <div class="stat-title">Friendly Doctor</div>
+            <div class="stat-sub">Review topic mentions</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div class="icon-tile">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+            </div>
+            <span class="tag">Google topic</span>
+          </div>
+          <div class="stat-body">
+            <div class="stat-num">15</div>
+            <div class="stat-title">Clear Explanations</div>
+            <div class="stat-sub">Review topic mentions</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div class="icon-tile">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg>
+            </div>
+            <span class="tag">Google topic</span>
+          </div>
+          <div class="stat-body">
+            <div class="stat-num">12</div>
+            <div class="stat-title">Root Canal Treatment</div>
+            <div class="stat-sub">Review topic mentions</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div class="icon-tile">
+              <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            </div>
+            <span class="tag">Google topic</span>
+          </div>
+          <div class="stat-body">
+            <div class="stat-num">6</div>
+            <div class="stat-title">Follow-up Care</div>
+            <div class="stat-sub">Review topic mentions</div>
+          </div>
+        </article>
+      </div>
+
+      <div class="stack-24">
+        <p class="note">Note: These figures represent Google review-topic mention counts, not patient numbers, treatment totals, or success rates.</p>
+        <div class="trust-statements">
+          <div class="trust-pill">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+            Friendly and approachable consultations.
+          </div>
+          <div class="trust-pill">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+            Clear explanations of dental procedures.
+          </div>
+          <div class="trust-pill">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+            Guidance throughout the treatment process.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: APPOINTMENT LEAD FORM -->
+  <section id="appointment">
+    <div class="container two-col">
+      <div class="form-copy">
+        <div class="stack-16">
+          <h2 class="h2">Let's Get Your Smile<br />the Care It Deserves!</h2>
+          <p class="lead">Have a dental concern or looking to schedule a consultation? Share your details and our team can get in touch to assist you with your appointment enquiry.</p>
+        </div>
+        <div class="clinic-photo">
+          <div class="photo-placeholder" style="aspect-ratio: 4 / 3;">
+            Replace with photo: Modern dental treatment chair and equipment inside JK Dental Care
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="form-head">
+          <h3>Request an Appointment</h3>
+          <p>Fill in your details and we'll get back to you.</p>
+        </div>
+
+        <form class="appointment-form" id="appointmentForm" novalidate>
+          <div class="field">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your full name." autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email address." autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="Enter your mobile number." autocomplete="tel" required />
+          </div>
+
+          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="submitBtn">Submit Appointment Request</button>
+          <p class="form-privacy">Your information will only be used to respond to your appointment enquiry.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: PATIENT REVIEWS / FEEDBACK -->
+  <section class="section-mint" id="reviews">
+    <div class="container">
+      <div class="reviews-head">
+        <div class="intro">
+          <h2 class="h2">Smiles Speak Louder Than Words.</h2>
+          <p class="lead">Our patients appreciate a friendly approach, clear communication and guidance throughout their dental care journey.</p>
+        </div>
+        <a class="btn btn-secondary" href="#" style="padding: 9px 25px;">
+          Read More Google Reviews
+          <svg class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+      </div>
+
+      <div class="review-grid">
+        <article class="review-card">
+          <div class="review-top">
+            <div class="review-row">
+              <span class="badge">Review Placeholder</span>
+              <svg class="icon" viewBox="0 0 24 24" style="color: var(--teal); width:18px; height:18px;"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+            </div>
+            <h3>Friendly and approachable doctor.</h3>
+            <p class="note-sm">Reserved for a verified Google review highlighting warm, calm chairside care.</p>
+          </div>
+          <div class="review-foot">Awaiting genuine Google review</div>
+        </article>
+
+        <article class="review-card">
+          <div class="review-top">
+            <div class="review-row">
+              <span class="badge">Review Placeholder</span>
+              <svg class="icon" viewBox="0 0 24 24" style="color: var(--teal); width:18px; height:18px;"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+            </div>
+            <h3>Clear explanation of treatment procedures.</h3>
+            <p class="note-sm">Reserved for a verified Google review on step-by-step procedure clarity.</p>
+          </div>
+          <div class="review-foot">Awaiting genuine Google review</div>
+        </article>
+
+        <article class="review-card">
+          <div class="review-top">
+            <div class="review-row">
+              <span class="badge">Review Placeholder</span>
+              <svg class="icon" viewBox="0 0 24 24" style="color: var(--teal); width:18px; height:18px;"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+            </div>
+            <h3>Patient-friendly consultations.</h3>
+            <p class="note-sm">Reserved for a verified Google review describing unhurried, attentive listening.</p>
+          </div>
+          <div class="review-foot">Awaiting genuine Google review</div>
+        </article>
+
+        <article class="review-card">
+          <div class="review-top">
+            <div class="review-row">
+              <span class="badge">Review Placeholder</span>
+              <svg class="icon" viewBox="0 0 24 24" style="color: var(--teal); width:18px; height:18px;"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+            </div>
+            <h3>Helpful follow-up guidance.</h3>
+            <p class="note-sm">Reserved for a verified Google review sharing post-visit aftercare support.</p>
+          </div>
+          <div class="review-foot">Awaiting genuine Google review</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: FAQ -->
+  <section id="faq">
+    <div class="faq-wrap">
+      <div class="faq-head">
+        <h2 class="h2">Got Questions About Your Dental Health?</h2>
+        <p>Find answers to common questions before planning your dental visit.</p>
+      </div>
+
+      <div class="faq-list">
+        <details open>
+          <summary>
+            How can I book a dental appointment?
+            <svg class="icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="answer">You can submit the appointment enquiry form on our website or contact us directly at 099402 55668.</div>
+        </details>
+        <details>
+          <summary>
+            When should I visit a dentist?
+            <svg class="icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="answer">Visit a dentist for regular check-ups, or whenever you notice pain, sensitivity, bleeding gums or any change in your teeth.</div>
+        </details>
+        <details>
+          <summary>
+            Is root canal treatment necessary for every toothache?
+            <svg class="icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="answer">Not always. Your dentist will examine the tooth and explain whether a root canal, a filling or another treatment is the right option for you.</div>
+        </details>
+        <details>
+          <summary>
+            Is dental treatment painful?
+            <svg class="icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="answer">Our team focuses on comfort and clear explanations at every step, so you know what to expect before any treatment begins.</div>
+        </details>
+        <details>
+          <summary>
+            What should I do after dental treatment?
+            <svg class="icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="answer">Follow the aftercare instructions given by your dentist and contact the clinic if you have any concerns during recovery.</div>
+        </details>
+        <details>
+          <summary>
+            Where is your clinic located?
+            <svg class="icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="answer">121, 1st Street, Jayalakshmi Nagar, Kattupakkam, Tamil Nadu 600056.</div>
+        </details>
+        <details>
+          <summary>
+            What are your clinic timings?
+            <svg class="icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="answer">Mon–Sat: 9:00 AM – 1:00 PM &amp; 5:00 PM – 9:00 PM. Sun: 9:00 AM – 1:00 PM.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: CONTACT AND LOCATION -->
+  <section class="section-soft" id="contact">
+    <div class="container">
+      <div class="contact-head">
+        <h2 class="h2">We're Here to Help You Smile!</h2>
+        <p class="lead">Have questions or need dental care? Reach out to us or visit our clinic.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="info-grid">
+          <article class="info-card">
+            <div class="icon-tile">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="info-label">Address</div>
+            <div class="info-value">121, 1st Street, Jayalakshmi Nagar, Kattupakkam, Tamil Nadu 600056.</div>
+          </article>
+
+          <article class="info-card">
+            <div class="icon-tile">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+            </div>
+            <div class="info-label">Phone</div>
+            <div class="info-value strong">099402 55668</div>
+            <a class="link-teal" href="tel:09940255668">
+              Call Clinic
+              <svg class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </article>
+
+          <article class="info-card">
+            <div class="icon-tile">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="info-label">Location</div>
+            <div class="info-value mono">24VF+7P, Kattupakkam, Tamil Nadu</div>
+          </article>
+
+          <article class="info-card">
+            <div class="icon-tile">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <div class="info-label">Hours</div>
+            <div class="info-value small">Mon–Sat: 9:00 AM – 1:00 PM &amp; 5:00 PM – 9:00 PM<br />Sun: 9:00 AM – 1:00 PM</div>
+          </article>
+        </div>
+
+        <div class="map-card">
+          <div class="map-banner">
+            <div class="map-banner-inner">JK Dental Care · Dr. K.K. Kavitha, Dental Surgeon</div>
+          </div>
+          <div class="map-body">
+            <div class="map-head">
+              <div>
+                <h3>Google Maps Location</h3>
+                <p>24VF+7P, Jayalakshmi Nagar, Kattupakkam, Tamil Nadu 600056</p>
+              </div>
+              <svg class="icon" viewBox="0 0 24 24" style="color: var(--teal); width: 28px; height: 28px;"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="map-preview">Map preview</div>
+            <div class="map-actions">
+              <a class="btn btn-primary" href="https://maps.google.com/?q=24VF%2B7P+Kattupakkam+Tamil+Nadu" target="_blank" rel="noopener">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+                Get Directions
+              </a>
+              <a class="btn btn-secondary" href="#appointment">Book an Appointment</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-note">© JK Dental Care · Dr. K.K. Kavitha, Dental Surgeon</footer>
+
+  <script>
+    // Apps Script Web App URL (deployed)
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz1vgH07o16j9cBxxtkmP2gmeV_Qr3Bhelyok5geEKPi94Rk0HQt9rjBJUhJib5tuMW3A/exec";
+
+    const form = document.getElementById("appointmentForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusEl = document.getElementById("formStatus");
+
+    function showStatus(type, message) {
+      statusEl.className = "form-status show " + type;
+      statusEl.textContent = message;
+    }
+
+    function showSuccess() {
+      showStatus("success", "Thank you! Your appointment request has been received. Our team will get in touch soon.");
+      form.reset();
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Submit Appointment Request";
+    }
+
+    function showError() {
+      showStatus("error", "Sorry, something went wrong. Please try again or call us on 099402 55668.");
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Submit Appointment Request";
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+
+      if (!name || !email || !phone) {
+        showStatus("error", "Please fill in your name, email and phone number.");
+        return;
+      }
+
+      statusEl.className = "form-status";
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+
+      const url = SCRIPT_URL + "?" + new URLSearchParams({ name: name, email: email, phone: phone });
+
+      fetch(url, { method: "GET", mode: "no-cors" })
+        .then(() => showSuccess())
+        .catch(() => showError());
+    });
+  </script>
+</body>
+</html>
